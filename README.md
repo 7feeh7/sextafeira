@@ -2,7 +2,9 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
-Este projeto implementa um sistema RAG (Retrieval-Augmented Generation) usando Fastify como backend, MongoDB Atlas com Vector Search para armazenamento vetorial e um pipeline de ingestão e busca otimizado..
+Este projeto implementa um sistema RAG (Retrieval-Augmented Generation) utilizando Node.js, TypeScript, Fastify, PostgreSQL com pgvector e OpenAI.
+
+A aplicação permite ingerir bases de conhecimento, realizar buscas semânticas e gerar respostas contextualizadas utilizando modelos de inteligência artificial, mantendo o histórico das conversas.
 
 ## Tecnologias
 
@@ -11,25 +13,34 @@ Este projeto implementa um sistema RAG (Retrieval-Augmented Generation) usando F
   <a href="https://fastify.dev/" target="_blank"><img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" alt="Fastify" /></a>
   <a href="https://biomejs.dev/pt-br/" target="_blank"><img src="https://img.shields.io/badge/Biome-60A5FA?style=flat-square&logo=biome&logoColor=white" alt="Biome" /></a>
   <a href="https://swagger.io/" target="_blank"><img src="https://img.shields.io/badge/Swagger-85EA2D?style=flat-square&logo=swagger&logoColor=black" alt="Swagger" /></a>
+  <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" /></a>
+  <a href="https://github.com/pgvector/pgvector"><img src="https://img.shields.io/badge/pgvector-336791?style=flat-square" alt="pgvector" /></a>
+  <a href="https://openai.com/"><img src="https://img.shields.io/badge/OpenAI-000000?style=flat-square&logo=openai&logoColor=white" alt="OpenAI" /></a>
 </p>
 
 ## Instalação
 
 > OBS: E NECESSARIO CONFIGURAR O ARQUIVO .ENV
 
-1. Clonar o repositório:
+1.  Clonar o repositório:
 
     ```bash
     git clone https://github.com/7feeh7/jarvis-v2.git
     ```
 
-2. Instalando as dependências:
+2.  Instalando as dependências:
 
     ```bash
     yarn install
     ```
 
-3. Inicie o servidor local:
+3.  Rodar o banco localmente com docker ou configure uma string de conexão externa no .ENV
+
+    ```bash
+    docker-compose -up
+    ```
+
+4.  Inicie o servidor local:
 
     ```bash
     yarn run start:dev
