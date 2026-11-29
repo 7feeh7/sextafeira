@@ -1,35 +1,68 @@
-interface IngestProps {
-    id?: string;
-    file: File;
-    filename: string;
-    encoding: string;
-    mimetype: string;
+import type { FastifyInstance } from 'fastify';
+import type { PoolClient } from 'pg';
+import pgvector from 'pgvector';
+import { embed } from './embedding';
+
+type IngestInput = {
+    namespace: string | undefined;
+    source: string;
+    content: string;
+};
+
+type ChunkRecord = {
+    text: string;
+    embedding: number[];
+};
+
+function chunk(text: string): string[] {
+    const segmenter = new Intl.Segmenter('pt-BR', {
+        granularity: 'sentence',
+    });
+
+    const chunks = Array.from(segmenter.segment(text))
+        .map(({ segment }) => segment.trim())
+        .filter((text) => text.length > 10);
+
+    return [...new Set(chunks)];
 }
 
-export class Ingest {
-    readonly id?: string;
-    private _file: File;
-    private _filename: string;
-    private _encoding: string;
-    private _mimetype: string;
+export async function runIngest(db: FastifyInstance['pg'], input: IngestInput) {
+    const { namespace, source, content } = input;
 
-    constructor(props: IngestProps) {
-        if (!props.id) {
-            this.id = crypto.randomUUID();
-        }
-        this._file = props.file;
-        this._filename = props.filename;
-        this._encoding = props.encoding;
-        this._mimetype = Ingest.validateMimetype(props.mimetype);
+    const chunks = chunk(content);
+
+    const records: ChunkRecord[] = [];
+
+    for (const text of chunks) {
+        const embedding = await embed(text);
+        records.push({ text, embedding });
     }
 
-    static validateMimetype(mimetype: string) {
-        const ALLOWED_TYPES = ['text/plain'];
-        if (!ALLOWED_TYPES.includes(mimetype)) {
-            throw new Error(
-                'Apenas arquivos .txt (text/plain) são aceitos neste endpoint.',
+    await db.transact(async (client: PoolClient) => {
+        await client.query(
+            `DELETE FROM keywords
+             WHERE namespace = $1 AND source = $2`,
+            [namespace, source],
+        );
+
+        for (const record of records) {
+            await client.query(
+                `INSERT INTO keywords
+                    (namespace, source, text, embedding)
+                 VALUES ($1, $2, $3, $4::vector)`,
+                [
+                    namespace,
+                    source,
+                    record.text,
+                    pgvector.toSql(record.embedding),
+                ],
             );
         }
-        return mimetype;
-    }
+    });
+
+    return {
+        namespace,
+        source,
+        totalChunks: chunks.length,
+    };
 }

@@ -1,0 +1,17 @@
+services:
+    postgres:
+        image: pgvector/pgvector:pg17
+        container_name: jarvis-database
+        restart: unless-stopped
+        ports:
+            - "5432:5432"
+        environment:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+            POSTGRES_DB: jarvis
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+            - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+    postgres_data:

@@ -1,5 +1,6 @@
 import fastifyCors from '@fastify/cors';
 import fastifyMultipart from '@fastify/multipart';
+import fastifyPostgres from '@fastify/postgres';
 import fastifySwagger from '@fastify/swagger';
 import ScalarApiReference from '@scalar/fastify-api-reference';
 import { fastify } from 'fastify';
@@ -9,6 +10,7 @@ import {
     validatorCompiler,
     type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
+import { config } from './config';
 import { routes } from './routes';
 
 const app = fastify().withTypeProvider<ZodTypeProvider>();
@@ -23,6 +25,10 @@ app.register(fastifyCors, {
 });
 
 app.register(fastifyMultipart, { limits: { fileSize: 5 * 1024 * 1024 } });
+
+app.register(fastifyPostgres, {
+    connectionString: config.DATABASE_URL,
+});
 
 app.register(fastifySwagger, {
     openapi: {
@@ -39,7 +45,6 @@ app.register(ScalarApiReference, {
     routePrefix: '/docs',
 });
 
-// Rotas registradas depois do swagger para aparecerem na documentação
 app.register(routes);
 
 export { app };

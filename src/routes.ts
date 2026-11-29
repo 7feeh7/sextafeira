@@ -1,6 +1,8 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
-import { Ingest } from './ingest';
+import { runIngest } from './ingest';
+
+const namespaceSchema = z.string().trim().min(1).max(100);
 
 export const routes: FastifyPluginAsyncZod = async (fastify) => {
     fastify.post(
@@ -20,9 +22,28 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
         async (request, reply) => {
             const data: any = await request.file();
 
-            const ingest = new Ingest(data);
-            console.log(ingest);
+            if (!data) {
+                return reply.code(400).send({
+                    message: 'Nenhum arquivo enviado.',
+                });
+            }
 
+            const buffer = await data.toBuffer();
+            const content = buffer.toString('utf-8');
+
+            const field = data.fields.namespace;
+
+            const namespace = namespaceSchema.safeParse(
+                field && !Array.isArray(field) && field.type === 'field'
+                    ? field.value
+                    : undefined,
+            );
+
+            await runIngest(fastify.pg, {
+                namespace: namespace.data,
+                source: data.filename,
+                content,
+            });
             return reply.code(201).send({
                 message: 'Arquivo recebido com sucesso.',
             });
