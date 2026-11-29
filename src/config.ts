@@ -8,6 +8,7 @@ const schema = z.object({
     OPENAI_EMBEDDING_MODEL: z.string(),
     CHUNK_SIZE: z.coerce.number().int().positive().default(1000),
     CHUNK_OVERLAP: z.coerce.number().int().nonnegative().default(200),
+    OPENAI_CHAT_MODEL: z.string().default('gpt-4.1-mini'),
 });
 
 export const config = schema.parse(process.env);
