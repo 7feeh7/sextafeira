@@ -1,4 +1,4 @@
-# jarvis-v2
+# sextafeira
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
@@ -31,7 +31,7 @@ Abaixo, um diagrama simplificado:
 1.  Clonar o repositório:
 
     ```bash
-    git clone https://github.com/7feeh7/jarvis-v2.git
+    git clone https://github.com/7feeh7/sextafeira.git
     ```
 
 2.  Instalando as dependências:
@@ -65,4 +65,4 @@ Contribuições para o projeto são bem vindas! Pra contribuir com o projeto, si
 
 Para qualquer dúvida ou consulta, entre em contato com [F-softtech](mailto:felipe.pires.soaresti@gmail.com).
 
-Sinta-se à vontade para entrar em contato conosco se tiver algum comentário, sugestão ou se encontrar algum problema ao usar o jarvis-v2. Sua opinião é valiosa para nós e nos ajuda a melhorar a aplicação.
+Sinta-se à vontade para entrar em contato conosco se tiver algum comentário, sugestão ou se encontrar algum problema ao usar a sextafeira. Sua opinião é valiosa para nós e nos ajuda a melhorar a aplicação.
