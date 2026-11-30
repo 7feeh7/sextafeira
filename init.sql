@@ -1,6 +1,6 @@
 CREATE EXTENSION IF NOT EXISTS vector;
 
-CREATE TABLE IF NOT EXISTS keywords (
+CREATE TABLE IF NOT EXISTS knowledges (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     namespace VARCHAR(100) NOT NULL,
     source VARCHAR(255) NOT NULL,

@@ -22,7 +22,11 @@ A aplicação permite ingerir bases de conhecimento, realizar buscas semânticas
 
 Abaixo, um diagrama simplificado:
 
-![Diagrama de arquitetura](assets/arquitetura.png)
+![Diagrama de arquitetura](assets/architecture.png)
+
+## Diagrama de Entidade-Relacionamento
+
+![Diagrama de Entidade-Relacionamento](assets/der.png)
 
 ## Instalação
 
@@ -51,6 +55,10 @@ Abaixo, um diagrama simplificado:
     ```bash
     yarn run start:dev
     ```
+
+## Documentação
+
+- [Banco de dados](./docs/database.md)
 
 ## Contribuindo
 
