@@ -11,10 +11,14 @@ import {
     type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
 import { config } from './config/env';
+import { logger } from './config/logger';
 import { askRoutes } from './routes/ask';
 import { ingestRoutes } from './routes/ingest';
 
-const app = fastify().withTypeProvider<ZodTypeProvider>();
+const app = fastify({
+    loggerInstance: logger,
+    disableRequestLogging: true,
+}).withTypeProvider<ZodTypeProvider>();
 
 app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);

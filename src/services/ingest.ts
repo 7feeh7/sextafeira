@@ -1,10 +1,10 @@
-import type { FastifyInstance } from 'fastify';
+import type { FastifyBaseLogger, FastifyInstance } from 'fastify';
 import type { PoolClient } from 'pg';
 import pgvector from 'pgvector';
 import { embed } from './embedding';
 
 type IngestInput = {
-    namespace: string | undefined;
+    namespace: string;
     source: string;
     content: string;
 };
@@ -26,10 +26,22 @@ function chunk(text: string): string[] {
     return [...new Set(chunks)];
 }
 
-export async function runIngest(db: FastifyInstance['pg'], input: IngestInput) {
+export async function runIngest(
+    db: FastifyInstance['pg'],
+    input: IngestInput,
+    log: FastifyBaseLogger,
+) {
     const { namespace, source, content } = input;
+    const start = performance.now();
+
+    log.info({ bytes: Buffer.byteLength(content) }, 'Ingestao iniciada');
 
     const chunks = chunk(content);
+
+    if (!chunks.length) {
+        log.warn('Nenhum chunk gerado, ingestao ignorada');
+        return { namespace, source, totalChunks: 0 };
+    }
 
     const records: ChunkRecord[] = [];
 
@@ -38,12 +50,18 @@ export async function runIngest(db: FastifyInstance['pg'], input: IngestInput) {
         records.push({ text, embedding });
     }
 
+    log.debug({ chunks: records.length }, 'Embeddings gerados');
+
+    let replaced = 0;
+
     await db.transact(async (client: PoolClient) => {
-        await client.query(
+        const deleted = await client.query(
             `DELETE FROM keywords
              WHERE namespace = $1 AND source = $2`,
             [namespace, source],
         );
+
+        replaced = deleted.rowCount ?? 0;
 
         for (const record of records) {
             await client.query(
@@ -59,6 +77,15 @@ export async function runIngest(db: FastifyInstance['pg'], input: IngestInput) {
             );
         }
     });
+
+    log.info(
+        {
+            chunks: chunks.length,
+            replaced,
+            durationMs: Math.round(performance.now() - start),
+        },
+        'Ingestao concluida',
+    );
 
     return {
         namespace,

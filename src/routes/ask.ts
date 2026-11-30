@@ -27,7 +27,7 @@ export const askRoutes: FastifyPluginAsyncZod = async (fastify) => {
             },
         },
         async (request, reply) => {
-            const result = await ask(fastify.pg, request.body);
+            const result = await ask(fastify.pg, request.body, request.log);
 
             if (!result) {
                 return reply.code(404).send({

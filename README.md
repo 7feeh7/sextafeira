@@ -16,6 +16,7 @@ A aplicação permite ingerir bases de conhecimento, realizar buscas semânticas
   <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" /></a>
   <a href="https://github.com/pgvector/pgvector"><img src="https://img.shields.io/badge/pgvector-336791?style=flat-square" alt="pgvector" /></a>
   <a href="https://openai.com/"><img src="https://img.shields.io/badge/OpenAI-000000?style=flat-square&logo=openai&logoColor=white" alt="OpenAI" /></a>
+  <a href="https://getpino.io/"><img src="https://img.shields.io/badge/Pino-687634?style=flat-square&logo=pino&logoColor=white" alt="Pino" /></a>
 </p>
 
 ## Arquitetura
@@ -74,3 +75,4 @@ Contribuições para o projeto são bem vindas! Pra contribuir com o projeto, si
 Para qualquer dúvida ou consulta, entre em contato com [F-softtech](mailto:felipe.pires.soaresti@gmail.com).
 
 Sinta-se à vontade para entrar em contato conosco se tiver algum comentário, sugestão ou se encontrar algum problema ao usar a sextafeira. Sua opinião é valiosa para nós e nos ajuda a melhorar a aplicação.
+

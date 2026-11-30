@@ -20,16 +20,14 @@ export const ingestRoutes: FastifyPluginAsyncZod = async (fastify) => {
             },
         },
         async (request, reply) => {
-            const data: any = await request.file();
+            const data = await request.file();
 
             if (!data) {
+                request.log.warn('Ingestao sem arquivo');
                 return reply.code(400).send({
                     message: 'Nenhum arquivo enviado.',
                 });
             }
-
-            const buffer = await data.toBuffer();
-            const content = buffer.toString('utf-8');
 
             const field = data.fields.namespace;
 
@@ -39,11 +37,34 @@ export const ingestRoutes: FastifyPluginAsyncZod = async (fastify) => {
                     : undefined,
             );
 
-            await runIngest(fastify.pg, {
+            if (!namespace.success) {
+                request.log.warn(
+                    { source: data.filename },
+                    'Ingestao com namespace invalido',
+                );
+                return reply.code(400).send({
+                    message: 'Namespace inválido.',
+                });
+            }
+
+            const log = request.log.child({
                 namespace: namespace.data,
                 source: data.filename,
-                content,
             });
+
+            const buffer = await data.toBuffer();
+            const content = buffer.toString('utf-8');
+
+            await runIngest(
+                fastify.pg,
+                {
+                    namespace: namespace.data,
+                    source: data.filename,
+                    content,
+                },
+                log,
+            );
+
             return reply.code(201).send({
                 message: 'Arquivo recebido com sucesso.',
             });
