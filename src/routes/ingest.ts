@@ -1,11 +1,10 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
-import { runIngest } from './ingest';
-import { ask } from './rag';
+import { runIngest } from '@/services/ingest';
 
 const namespaceSchema = z.string().trim().min(1).max(100);
 
-export const routes: FastifyPluginAsyncZod = async (fastify) => {
+export const ingestRoutes: FastifyPluginAsyncZod = async (fastify) => {
     fastify.post(
         '/ingest',
         {
@@ -48,42 +47,6 @@ export const routes: FastifyPluginAsyncZod = async (fastify) => {
             return reply.code(201).send({
                 message: 'Arquivo recebido com sucesso.',
             });
-        },
-    );
-
-    fastify.post(
-        '/ask',
-        {
-            schema: {
-                tags: ['ask'],
-                summary: 'Consulta à base de conhecimento',
-                body: z.object({
-                    question: z.string().trim().min(1).max(2000),
-                    namespace: z.string().trim().min(1).max(100),
-                    conversation_id: z.string().uuid().optional(),
-                }),
-                response: {
-                    200: z.object({
-                        conversation_id: z.string().uuid(),
-                        answer: z.string(),
-                        sources: z.array(z.string()),
-                    }),
-                    404: z.object({
-                        message: z.string(),
-                    }),
-                },
-            },
-        },
-        async (request, reply) => {
-            const result = await ask(fastify.pg, request.body);
-
-            if (!result) {
-                return reply.code(404).send({
-                    message: 'Conversa não encontrada.',
-                });
-            }
-
-            return reply.code(200).send(result);
         },
     );
 };

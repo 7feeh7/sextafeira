@@ -1,12 +1,7 @@
-import OpenAI from 'openai';
-import { config } from './config';
-
+import { config } from '@/config/env';
+import { openai } from '@/lib/openai';
 import type { Message } from './conversation';
 import type { SearchResult } from './retrieval';
-
-const openai = new OpenAI({
-    apiKey: config.OPENAI_API_KEY,
-});
 
 export async function contextualizeQuestion(
     question: string,

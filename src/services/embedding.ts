@@ -1,9 +1,5 @@
-import OpenAI from 'openai';
-import { config } from './config';
-
-const openai = new OpenAI({
-    apiKey: config.OPENAI_API_KEY,
-});
+import { config } from '@/config/env';
+import { openai } from '@/lib/openai';
 
 export async function embed(text: string): Promise<number[]> {
     const response = await openai.embeddings.create({

@@ -10,8 +10,9 @@ import {
     validatorCompiler,
     type ZodTypeProvider,
 } from 'fastify-type-provider-zod';
-import { config } from './config';
-import { routes } from './routes';
+import { config } from './config/env';
+import { askRoutes } from './routes/ask';
+import { ingestRoutes } from './routes/ingest';
 
 const app = fastify().withTypeProvider<ZodTypeProvider>();
 
@@ -45,6 +46,7 @@ app.register(ScalarApiReference, {
     routePrefix: '/docs',
 });
 
-app.register(routes);
+app.register(ingestRoutes);
+app.register(askRoutes);
 
 export { app };
