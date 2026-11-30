@@ -18,6 +18,12 @@ A aplicação permite ingerir bases de conhecimento, realizar buscas semânticas
   <a href="https://openai.com/"><img src="https://img.shields.io/badge/OpenAI-000000?style=flat-square&logo=openai&logoColor=white" alt="OpenAI" /></a>
 </p>
 
+## Arquitetura
+
+Abaixo, um diagrama simplificado:
+
+![Diagrama de arquitetura](assets/arquitetura.png)
+
 ## Instalação
 
 > OBS: E NECESSARIO CONFIGURAR O ARQUIVO .ENV
